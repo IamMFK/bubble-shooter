@@ -519,15 +519,6 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
       </section>
     </div>
     <script>
-  const GAME_VERSION = '2'; 
-  const url = new URL(window.location.href);
-
-  if (url.searchParams.get('v') !== GAME_VERSION) {
-    url.searchParams.set('v', GAME_VERSION);
-    window.location.replace(url.toString());
-  }
-</script>
-    <script>
       "use strict";
       const $ = (id) => document.getElementById(id),
         fa = (n) => String(n).replace(/\d/g, (s) => "۰۱۲۳۴۵۶۷۸۹"[+s]);
