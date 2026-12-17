@@ -8,7 +8,7 @@
     />
     <meta name="theme-color" content="#10132a" />
     <title>Bubble Shooter | کلاسیک و بی‌پایان</title>
-    <style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=5wvbN-j5UTYg3VrBjsAZsCiI3GU-RpYjmyiJir4Hy4j26CoN0XU0CIbmxAPxaa9lT5FTiCXy2wCsTJdk1_TdvCGcj5EZJPvTHc_Io3UpJU7oJsFb7zsu_9HFysfwNhTTFhiceZIoHma9VzJNdu8w67b9HL6IwaL2apyYxbi6KKt6ErhfHMeeaqCPCn55-eBq1PTzenP0IbkTluJUOGBLuJ8-4efFw3BUOouHRWtcE7ducrqi7xLMqYd9ua3hEkGo8Ol5-QNsa1I5hhqWwecYTQRrT2KC-ADxt43dsKAVQT71EvspjDrufjS23gwbmlEIrOqDL8hBo14851lCRRapDgx3gsOqLa_uEh6loWUv2n5Ts4SZSeQq93hfo1nUGd-nIog-ocKfdgWdLPEvLvGqdm-ihwQA2o9oLnXvQFY4Z3GNJKANF4-ey7A7nn7wc7FLpfCuxugk0OJz0a3bgAbaDwJdupj-H-9vDzHDk1wJXus7_oo29ED2kBS_92zO6AlElMCNqHWh6UoniD-lY9ZaRnyXU-JXYggcfl3i_GuRhJE" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9nYXBncHQuaXIvYXBpL3YxL2NvZGVfaW50ZXJwcmV0ZXIvdjIuN1h4TThtUXZjc1IwZFJQY0pGYThUaE81VFNsakppa3BuSE1kZndnZDhnRjVWdFRRLzcyMmNhNjZjLTAyOTItNDJmZC1hMjViLWE0Y2Y2Yzk0ZDk4Ni8uZUp3TnpOMEtnakFZQU5CMzJYVVQtZEE1ZXdBSlFVcVQ2RTYyYjVzejV3ODZMWWplUFJfZ25DX1pWcjJRTTlraFNKNmZnZ19sam1zVnF1cUdlU1o0YmE5eGZYZXZ2T3ZuOFZJbzgyNFZiN1A0NGV1U25BaGE0UnNfOVhvOGlnUUFCV05JUTBpQlJtQVVGUkJMS2lJMEROTklwWndkeG5ST043UHc5aUJ5azlKcHV0cHA4bm9KckI4Yy1mMEJ5UDB2ZlE6MXhlRjBkOjhlUnJzemlYSDNaUUNPQkdoVVVrdjBSU01GanRfVEtrZHhvZmxfcVlIWHcvYnViYmxlLXNob290ZXIuaHRtbA"/><style>
       * {
         box-sizing: border-box;
       }
@@ -438,6 +438,9 @@
 body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .mast{font-size:11px;letter-spacing:.18em;color:#bbd8ef}.chapter{grid-column:1/-1;text-align:right;color:var(--accent,var(--mint));margin:12px 0 0;font-size:15px}.mission{color:var(--mint);text-align:center;font-size:12px}.board{border-color:var(--accent,#475470);min-width:0;width:min(100%,calc((100dvh - 246px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.679245));}.dialog{max-height:100%;overflow:auto;animation:arrive .25s ease-out}.dialog.win{border-color:#73debd}.dialog.loss{border-color:#e89996}.dialog.record{box-shadow:0 0 40px #e7bc5644}.dialog.record .tag{color:#ffda87}section:not([hidden])>.hero{animation:arrive .35s ease-out}@keyframes arrive{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}.hint{min-height:22px}.dialog p{font-size:14px}.levelsHead h2{font-size:20px}header .quiet{padding:6px 10px}
 @media (max-height:600px) and (orientation:landscape){body.inplay header{height:38px}.inplay main{padding:0}.play:not([hidden]){max-width:660px;display:grid;grid-template-columns:minmax(140px,1fr) auto;column-gap:16px;align-content:center}.play .board{grid-column:2;grid-row:1/6;width:calc((100dvh - 46px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.679245)}.play .hud,.play .controls{align-self:center;flex-wrap:wrap}.play .mission,.play .hint{align-self:center}.brand{font-size:16px}}
+@media(prefers-reduced-motion:reduce){body,.dialog,section:not([hidden])>.hero{animation:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:430px){.controls{flex-wrap:wrap}.controls button{padding:6px 9px}.hint{line-height:1.45}}
 </style>
   </head>
   <body>
@@ -496,13 +499,16 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           <canvas
             id="field"
             tabindex="0"
-            aria-label="میدان بازی؛ برای هدف‌گیری بکش و برای شلیک رها کن"
+            aria-label="میدان بازی"
+            aria-describedby="inputHelp ammoStatus"
           ></canvas>
         </div>
         <div class="controls">
           <button id="gameMenu" aria-haspopup="dialog">Ⅱ توقف / راهنما</button>
         </div>
-        <div class="hint" role="status" id="hint">برای نشانه‌گیری حرکت بده؛ برای شلیک رها کن.</div>
+        <div class="hint" id="inputHelp"></div>
+        <div class="hint" role="status" id="hint"></div>
+        <div class="sr-only" id="ammoStatus"></div>
       </section>
     </main>
     <div hidden class="overlay" id="overlay">
@@ -610,7 +616,8 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           this.cells.clear();
           for (let b of old) this.put(b.r + 1, b.c, b.t);
           for (let c = 0; c < this.width(0); c++) {const t=pick(c);if(t!=null)this.put(0,c,t)}
-          // A sparse incoming row must not detach an existing ceiling island.
+          // Merge rule: never overwrite wave cells. Bridge only old islands that
+          // would otherwise lose their ceiling anchor when a sparse row arrives.
           if(old.length){let held=this.flood(this.all().filter(b=>!b.r),()=>true);
             for(const b of this.all())if(b.r===1&&!held.has(b)){const [r,c]=this.adj(1,b.c).find(([r])=>r===0);const anchor=this.put(r,c,typeof b.t==='number'?b.t:0);for(const o of this.flood([anchor],()=>true))held.add(o)}}
         }
@@ -641,18 +648,26 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
         static challenges=('pendant lantern bridge islands pillars pendant moon lantern bridge islands '+
           'corridor arch crescent zigzag ring corridor moon arch zigzag crescent '+
           'lantern moon bridge ring corridor pendant islands arch pillars moon').split(' ');
-        static paint(shape,n,rng,k,stone=false){const g=new BubbleGrid(),flip=rng()<.5,ink=Math.floor(rng()*k),variant=(n-1)%4;
-          const rows=this.masks[shape].split(' ');for(let r=0;r<rows.length;r++){const width=g.width(r),ranges=rows[r].match(/../g);
+        static paint(shape,n,rng,k,stone=false,phase=0){const g=new BubbleGrid(),flip=rng()<.5,ink=Math.floor(rng()*k),variant=(n-1)%4;g.phase=phase;
+          const mask=shape==='islands'&&phase===1?'038b 038a 038b 027a 127a 7799 89':this.masks[shape];
+          const rows=mask.split(' ');for(let r=0;r<rows.length;r++){const width=g.width(r),ranges=rows[r].match(/../g);
             for(let c=0;c<width;c++){if(!ranges.some(p=>c>=parseInt(p[0],16)&&c<=parseInt(p[1],16)))continue;
               const x=c+g.offset(r)*.5, group=variant===0?Math.floor(Math.abs(x-5.5)/2):variant===1?Math.floor((x+r*.55)/3):variant===2?Math.floor(x/3):Math.floor((11-x+r*.5)/2.8);
               let t=(ink+group+Math.floor((r+Math.floor((n-1)/4)%2)/(variant===2?3:2)))%k;
               if(['pendant','lantern','bridge','pillars'].includes(shape)&&r<3)t=(ink+(c<5?0:1))%k;
               if(stone&&r>=3&&(c+3*r+n)%13===0)t=STONE;
               g.put(r,flip?width-1-c:c,t)}}return this.validate(g,k)}
+        // Verified winning routes (no swaps); allow room for experimentation.
+        static referenceShots={6:2,10:4,14:3,18:6,22:3,26:6,30:4,34:4,38:9,42:10,46:7,50:3};
+        static shotBudget(n){return Math.ceil(this.referenceShots[n]*1.6)+5;}
         static rule(n){return n>=6&&n%4===2?'shots':n>=16&&n%4===0?'time':'normal'}
         static puzzle(n,rng){return this.paint(this.challenges[Math.floor((n-6)/4)*2],n,rng,this.palette(n),n>=18)}
         static wave(game){const pool=['bridge','zigzag','islands','pendant','arch','crescent'].filter(x=>!game.waveHistory.includes(x));const name=pool[Math.floor(game.rng()*pool.length)];game.waveHistory=[...game.waveHistory.slice(-1),name];
-          const g=this.paint(name,1+Math.floor(game.rng()*24),game.rng,this.palette(game.rank()));const rows=[];for(const b of g.cells.values())(rows[b.r]??=[])[b.c]=b.t;return rows}
+          const depth=this.masks[name].split(' ').length;
+          const phase=game.grid.phase^(depth&1);
+          const g=this.paint(name,1+Math.floor(game.rng()*24),game.rng,this.palette(game.rank()),false,phase);
+          const rows=Array.from({length:depth},(_,r)=>Array(g.width(r)).fill(null));
+          for(const b of g.cells.values())rows[b.r][b.c]=b.t;return rows}
         static palette(n) {
           return 3 + (n >= 10) + (n >= 24) + (n >= 41);
         }
@@ -864,6 +879,7 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           this.list.push({ ...b, kind, vx, vy, life, max: life });
         }
         resolve(hit, drops, b) {
+          if(reducedMotion.matches)return;
           if (b.t === BOMB) this.emit("ring", b, 0, 0, 0.32);
           for (let o of hit)
             for (let i = 0; i < 4; i++)
@@ -887,19 +903,24 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           let count=0;for(const e of this.list)if(e.life>0)this.list[count++]=e;this.list.length=count;
         }
       }
-      const session = { cleared:0, best:0 };
+      const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+      const ammoNames=['فیروزه‌ای','بنفش','مرجانی','آبی','زرد','صورتی'];
+      const ammoName=t=>ammoNames[t]||(t===BOMB?'بمب':'رنگین‌کمان');
+      const scoreParts=(hit,drops)=>({direct:hit*10,fall:drops*25,bonus:Math.max(0,hit-4)*4});
+      const session = { cleared:0, best:0, stageScores:new Map() };
       const ruleNames={normal:'عادی',shots:'شلیک محدود',time:'زمان‌دار'};
       const names={classic:'کلاسیک',endless:'بی‌پایان'};
       class Game {
-        start(n=1, mode='classic') {
-          this.mode=mode;this.n=n;this.endless=mode==='endless';this.rule=this.endless?null:LevelManager.rule(n);this.limited=this.rule==='shots';this.timed=this.rule==='time';this.rowIn=4;this.impact=null;
-          this.shots=this.score=this.popped=this.dropped=this.clock=0;this.notice='';this.noticeTime=0;
+        start(n=1, mode='classic', startingScore=session.stageScores.get(n)??0) {
+          this.mode=mode;this.n=n;this.endless=mode==='endless';this.rule=this.endless?null:LevelManager.rule(n);this.limited=this.rule==='shots';this.timed=this.rule==='time';this.rowIn=4;this.impact=null;this.specialsSeen=new Set();
+          this.score=this.startingScore=this.endless?0:startingScore;
+          this.shots=this.popped=this.dropped=this.clock=0;this.notice='';this.noticeTime=0;
           const seed=this.endless?(Math.random()*2**32)>>>0:0x34ab+n*7919+(this.limited?9389:0);
           this.rng=seeded(seed);
           this.waveHistory=[];this.waveRows=[];
           this.grid=this.endless?LevelManager.paint(['triangle','islands','diamond','steps'][Math.floor(this.rng()*4)],1,this.rng,3):this.limited?LevelManager.puzzle(n,this.rng):LevelManager.build(n,this.rng);
           this.timeLeft=Math.ceil(24+this.grid.cells.size*(1.1-n*.007));
-          this.limit=this.limited?Math.ceil(this.grid.cells.size*(.77-Math.min(this.n,30)*.005))+5:Infinity;
+          this.limit=this.limited?LevelManager.shotBudget(n):Infinity;
           this.initial = this.grid.cells.size;
           this.pressure = new DifficultyManager();
           this.fx = new EffectsManager();
@@ -909,11 +930,12 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           this.generated = 0;
           this.current = this.ammo();
           this.next = this.ammo();
-          this.state = "playing";
+          this.state = "playing";resetFrameClock();
           this.guide = null;
           screenView("play");
           closeDialog();
-          $('hint').textContent='نشانه بگیر و رها کن • کلید فاصله برای شلیک';renderer.resize();$('field').focus({preventScroll:true});syncHUD();
+          $('inputHelp').textContent=matchMedia('(pointer: coarse)').matches?'لمس کن و بکش؛ برای شلیک داخل میدان و برای لغو بیرون میدان رها کن.':'← و → یا A/D: هدف‌گیری • فاصله: شلیک';
+          $('hint').textContent='';renderer.resize();$('field').focus({preventScroll:true});syncHUD();
         }
         rank() {
           return this.endless
@@ -955,7 +977,7 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           this.guide = null;
         }
         fire() {
-          if (this.state !== "playing" || this.flight || this.shift > 0.01 || (this.endless&&this.rowIn<=0))
+          if (this.state !== "playing" || this.flight || this.shift > 0.01 || (this.timed&&!this.timeLeft) || (this.endless&&this.rowIn<=0))
             return;
           let t = this.trajectory();
           if (!t.slot) return;
@@ -964,12 +986,26 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           audio.play("shot");
           syncHUD();
         }
+        retry() {this.start(this.n,this.mode,this.startingScore);}
+        advanceClock(dt){
+          if(this.state!=='playing')return;
+          this.clock+=dt;
+          if(this.timed&&this.shots){const old=Math.ceil(this.timeLeft);this.timeLeft=Math.max(0,this.timeLeft-dt);if(old!==Math.ceil(this.timeLeft))syncHUD();}
+          if(this.endless)this.rowIn=Math.max(0,this.rowIn-dt);
+        }
         update(dt) {
+          if(this.state==='ending'){
+            this.fx.update(dt);this.endDelay-=dt;if(this.impact)this.impact.age+=dt;
+            if(this.impact?.age>=.16)this.impact=null;
+            this.noticeTime=Math.max(0,this.noticeTime-dt);
+            if(this.endDelay<=0)this.showResult(this.endWin);
+            return;
+          }
           if (this.state !== "playing") return;
-          this.clock+=dt;this.noticeTime=Math.max(0,this.noticeTime-dt);this.shift = Math.max(0, this.shift - dt * 115);
+          this.noticeTime=Math.max(0,this.noticeTime-dt);this.shift = Math.max(0, this.shift - dt * 115);
           this.fx.update(dt);
-          if(this.timed&&this.shots){const old=Math.ceil(this.timeLeft);this.timeLeft=Math.max(0,this.timeLeft-dt);if(old!==Math.ceil(this.timeLeft))syncHUD();if(!this.timeLeft&&!this.flight){this.finish(false);return}}
-          if(this.endless){this.rowIn-=dt;if(this.rowIn<=0&&!this.flight){this.streamRow();if(this.grid.all().some(o=>o.y+R>=DANGER)){this.finish(false);return}}}
+          if(this.timed&&!this.timeLeft&&!this.flight){this.finish(false);return}
+          if(this.endless&&this.rowIn<=0&&!this.flight){this.streamRow();if(this.grid.all().some(o=>o.y+R>=DANGER)){this.finish(false);return}}
           if(this.impact){this.impact.age+=dt;if(this.impact.age>=.16)this.impact=null}
           let f = this.flight;
           if (!f) return;
@@ -1005,8 +1041,11 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           this.shift += STEP;
           this.guide = null;
         }
-        // streamRow(){this.newRow();this.rowIn=Math.max(5,12-this.clock/90)}
-        streamRow(){this.newRow();this.rowIn=Math.max(2,4-this.clock/90)}
+        streamRow(refresh=true){
+          this.newRow();this.rowIn=Math.max(2,4-this.clock/90);
+          if(refresh){const absent=t=>typeof t==='number'&&!this.grid.all().some(o=>o.t===t);
+            if(absent(this.current))this.current=this.ammo();if(absent(this.next))this.next=this.ammo();syncHUD();}
+        }
         land(slot,direction=0) {
           const b = this.grid.put(...slot, this.current),
             { hit, drops } = MatchResolver.resolve(this.grid, b);
@@ -1016,19 +1055,19 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           audio.play(b.t === BOMB ? "bomb" : hit.length ? "pop" : "attach");
           if (drops.length) audio.play("drop");
           this.popped+=hit.length;this.dropped+=drops.length;
-          const bonus=Math.max(0,hit.length-4)*4;if(hit.length){this.notice='+'+fa(hit.length*10+drops.length*25+bonus);this.noticeTime=.85;this.noticeX=clamp(b.x,35,W-35);this.noticeY=b.y;
-          $('hint').textContent=`حذف: ${fa(hit.length)} • سقوط: ${fa(drops.length)}${bonus?' • پاداش گروه: '+fa(bonus):''}`;}
-          this.score +=
-            hit.length * 10 +
-            drops.length * 25 +
-            Math.max(0, hit.length - 4) * 4;
+          const {direct,fall,bonus}=scoreParts(hit.length,drops.length);
+          if(hit.length){this.notice='+'+fa(direct+fall+bonus);this.noticeDetail=[`حذف ${fa(direct)}`,fall&&`سقوط ${fa(fall)}`,bonus&&`پاداش ${fa(bonus)}`].filter(Boolean).join(' • ');this.noticeTime=.85;this.noticeX=clamp(b.x,35,W-35);this.noticeY=b.y;
+            $('hint').textContent=`حذف مستقیم: ${fa(direct)} • سقوط: ${fa(fall)}${bonus?' • پاداش گروه: '+fa(bonus):''}`;
+          }else $('hint').textContent='حباب چسبید؛ بدون امتیاز.';
+          this.score+=direct+fall+bonus;
           let a = this.grid.all();
           if (!a.some((o) => typeof o.t === "number")) {
             if (!this.endless) {
               this.finish(true);
               return;
             }
-            this.streamRow();
+            this.streamRow(false);
+            if(this.grid.all().some(o=>o.y+R>=DANGER)){this.finish(false);return;}
           } else if ((this.timed&&!this.timeLeft)||(this.limited && this.shots>=this.limit)||a.some((o) => o.y + R >= DANGER)) {
             this.finish(false);
             return;
@@ -1040,14 +1079,21 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           syncHUD();
         }
         finish(win) {
+          if(this.state!=='playing')return;
+          this.state='ending';this.endWin=win;this.endDelay=reducedMotion.matches?.16:.8;syncHUD();
+        }
+        showResult(win){
           this.state = "ended";
           let prev = session.best;
           if (this.endless) session.best = Math.max(prev, this.score);
           const campaign=!this.endless;
-          if(win&&campaign)session.cleared=Math.max(session.cleared,this.n);
+          if(win&&campaign){
+            session.cleared=Math.max(session.cleared,this.n);
+            if(this.n<50)session.stageScores.set(this.n+1,Math.max(session.stageScores.get(this.n+1)??0,this.score));
+          }
           syncHUD();audio.play(win?'win':'loss');let actions=[];
-          if(win&&campaign&&this.n<50)actions.push(['مرحلهٔ بعد',()=>this.start(this.n+1,this.mode)]);
-          actions.push(['تکرار بازی',()=>this.start(this.n,this.mode)]);if(campaign)actions.push(['نقشهٔ مراحل',()=>levelMap(this.mode)]);actions.push(['منوی اصلی',home]);
+          if(win&&campaign&&this.n<50)actions.push(['مرحلهٔ بعد',()=>this.start(this.n+1,this.mode,this.score)]);
+          actions.push(['تکرار بازی',()=>this.retry()]);if(campaign)actions.push(['نقشهٔ مراحل',()=>levelMap(this.mode)]);actions.push(['منوی اصلی',home]);
           const record=this.endless&&this.score>prev;
           dialog(record?'✦ رکورد تازه!':win?'میدان پاک شد!':this.timed&&!this.timeLeft?'زمان تمام شد':this.limited&&this.shots>=this.limit?'شلیک‌ها تمام شد':'برخورد با خط خطر',`${names[this.mode]} • امتیاز ${fa(this.score)}\nشلیک: ${fa(this.shots)}${this.limited?' از '+fa(this.limit):''} • حذف: ${fa(this.popped)} • سقوط: ${fa(this.dropped)}`+(this.endless?'\nبهترین رکورد نشست: '+fa(session.best):''),actions);
           document.querySelector('.dialog').classList.add(record?'record':win?'win':'loss');
@@ -1236,12 +1282,12 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
         }
         resize(){let rect=this.el.getBoundingClientRect();if(!rect.width)return;let k=Math.min(3,devicePixelRatio||1);this.el.width=Math.max(1,Math.round(rect.width*k));this.el.height=Math.max(1,Math.round(rect.height*k));if(game.grid&&view==='play')this.draw(game)}
         draw(g) {let c=this.ctx;c.setTransform(this.el.width/W,0,0,this.el.height/H,0,0);c.drawImage(this.bg,0,0,W,H);
-          c.fillStyle='#b9d6f989';for(let i=0;i<14;i++){let x=(i*91+g.clock*(1+i%3))%W,y=(i*157+g.clock*1.1)%H;c.fillRect(x,y,1.5,1.5)}
+          c.fillStyle='#b9d6f989';if(!reducedMotion.matches)for(let i=0;i<14;i++){let x=(i*91+g.clock*(1+i%3))%W,y=(i*157+g.clock*1.1)%H;c.fillRect(x,y,1.5,1.5)}
           {c.strokeStyle='#ff989f';c.setLineDash([8,5]);c.beginPath();c.moveTo(0,DANGER);c.lineTo(W,DANGER);c.stroke();c.setLineDash([]);this.label(c,'خط خطر',324,DANGER+14,'#ffabb1',10)}
           const impact=g.impact;
           for(const b of g.grid.cells.values())if(b!==impact?.b)orb(c,b.t,b.x,b.y-g.shift,R);
           if(impact){const {b,age,direction,removed}=impact,u=age/.16,k=.22*Math.sin(Math.PI*Math.min(1,u*2))-.07*Math.sin(Math.PI*Math.max(0,2*u-1));c.save();c.translate(b.x,b.y-g.shift);c.rotate(direction);c.scale(1-k,1+k);c.rotate(-direction);if(removed)c.globalAlpha=1-u;orb(c,b.t,0,0,R);c.restore()}
-          if (!g.flight && !g.shift && g.state !== "ended") {
+          if (!g.flight && !g.shift && g.state === 'playing') {
             let tr = g.trajectory();
             c.strokeStyle = "#bbffe398";
             c.lineWidth = 2;
@@ -1255,6 +1301,7 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
             c.setLineDash([]);
             if (tr.slot) {
               let p = g.grid.point(...tr.slot);
+              if(g.current===BOMB){c.beginPath();c.arc(p.x,p.y,BOMB_RADIUS,0,Math.PI*2);c.fillStyle='#ffce8033';c.fill();c.strokeStyle='#ffce80';c.lineWidth=1;c.stroke();}
               c.beginPath();
               c.arc(p.x, p.y, R - 2, 0, Math.PI * 2);
               c.strokeStyle = "#ceffed52";
@@ -1307,8 +1354,14 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
             }
           }
           c.globalAlpha = 1;
-          if(g.noticeTime>0){c.globalAlpha=Math.min(1,g.noticeTime*4);this.label(c,g.notice,g.noticeX,Math.max(17,g.noticeY-(1-g.noticeTime)*18),'#fff7ba',17);c.globalAlpha=1}
-          if (g.pressure.warn||(g.endless&&g.rowIn<=2))
+          if(g.noticeTime>0){
+            c.globalAlpha=Math.min(1,g.noticeTime*4);
+            const y=Math.max(22,g.noticeY-(reducedMotion.matches?0:(1-g.noticeTime)*18));
+            this.label(c,g.notice,g.noticeX,y,'#fff7ba',17);
+            this.label(c,g.noticeDetail,clamp(g.noticeX,84,W-84),y+15,'#fff7ba',10);
+            c.globalAlpha=1;
+          }
+          if (g.pressure.warn&&!g.endless)
             this.label(c, "ردیف تازه نزدیک است", 281, 488, "#ffce89", 12);
         }
       }
@@ -1325,7 +1378,8 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
       }
       function closeDialog() {
         $("overlay").hidden = true;
-        if (restoreFocus?.isConnected)
+        document.querySelector('main').inert=false;
+        if (restoreFocus?.isConnected && !restoreFocus.closest('[hidden]'))
           restoreFocus.focus({ preventScroll: true });
         restoreFocus = null;
       }
@@ -1342,11 +1396,12 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           $("choices").append(btn);
         }
         $("overlay").hidden = false;
+        document.querySelector('main').inert=true;
         $("choices").firstChild.focus({ preventScroll: true });
       }
-      function home() {
+      function home(focus=true) {
         closeDialog();
-        screenView("home");
+        screenView("home");if(focus)$('classic').focus({preventScroll:true});
         $("nextLevel").textContent =
           session.cleared === 50
             ? "همهٔ مراحل تکمیل شده‌اند."
@@ -1370,27 +1425,37 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
           };
           box.append(b);
         }
+        const target=box.querySelector('.current')||box.querySelector('button:last-child');
+        target?.focus();
       }
       function syncHUD() {
         const ch=LevelManager.chapter(game.n);$('play').style.setProperty('--accent',LevelManager.accents[game.mode==='classic'?ch:2]);
-        $('stage').textContent=game.endless?names.endless:'کلاسیک '+fa(game.n);$('budgetLabel').hidden=!game.limited&&!game.timed;$('budget').textContent=game.timed?fa(Math.ceil(game.timeLeft))+' ثانیه':game.limited?fa(Math.max(0,game.limit-game.shots))+' شلیک':'';
-        $('mission').textContent=game.endless?'ردیف‌ها به‌مرور از بالا وارد می‌شوند':ruleNames[game.rule]+' • همهٔ حباب‌های رنگی را پاک کن';
+        $('stage').textContent=game.endless?names.endless:'مرحلهٔ '+fa(game.n);$('budgetLabel').hidden=!game.limited&&!game.timed;$('budget').textContent=game.timed?fa(Math.ceil(game.timeLeft))+' ثانیه':game.limited?fa(Math.max(0,game.limit-game.shots))+' شلیک':'';
+        $('mission').hidden=game.endless;
+        $('mission').textContent=game.endless?'':ruleNames[game.rule]+' • همهٔ حباب‌های رنگی را پاک کن'+(game.timed?' • شلیک پیش از صفر کامل می‌شود':'');
+        const ammo='حباب فعلی: '+ammoName(game.current)+'؛ بعدی: '+ammoName(game.next);
+        if($('ammoStatus').textContent!==ammo)$('ammoStatus').textContent=ammo;
+        const special=game.current;
+        if(game.state==='playing'&&(special===BOMB||special===WILD)&&!game.specialsSeen.has(special)){
+          game.specialsSeen.add(special);$('hint').textContent=special===BOMB?'بمب: حباب‌های داخل دایرهٔ پیش‌نمایش را حذف می‌کند؛ سنگ مستقیم حذف نمی‌شود.':'رنگین‌کمان: با بزرگ‌ترین گروه قابل تشکیل پیوند می‌خورد.';
+        }
         $("score").textContent = fa(game.score);
         $("shots").textContent = fa(game.shots);
         $("recordLabel").hidden = !game.endless;
         $("record").textContent = fa(session.best);
       }
       function resume() {
+        if(view!=='play'||game.state!=='paused')return;
         closeDialog();
-        game.state = "playing";$("field").focus({preventScroll:true});
+        game.state = "playing";resetFrameClock();$("field").focus({preventScroll:true});syncHUD();
       }
       function pause() {
-        const canResume = (game.state === "playing" || game.state === "paused") && view === "play";
-        if (game.state === "playing") game.state = "paused";
-        const instructions = "با لمس یا ماوس نشانه بگیر و رها کن. با ← و → یا A و D زاویه را عوض کن و با فاصله شلیک کن. Escape بازی را متوقف می‌کند.\nسه حباب هم‌رنگ را پیوند بده. رنگین‌کمان بزرگ‌ترین گروه دارای رنگ واقعی را انتخاب می‌کند. بمب در شعاعی کمی بیش از دو قطر حباب اثر دارد؛ سنگ فقط با قطع اتصال به سقف سقوط می‌کند.\nهر حذف ۱۰، هر سقوط ۲۵ و هر عضو اضافی پس از چهارمین حذف، ۴ امتیاز دارد. در کلاسیک میدان را پاک کن. زمان از اولین شلیک حساب می‌شود. در بی‌پایان ردیف‌ها حتی بدون شلیک وارد می‌شوند.";
+        if(view!=='play'||game.state!=='playing')return;
+        game.state = 'paused';
+        const instructions = "با لمس یا ماوس نشانه بگیر و رها کن. با ← و → یا A و D زاویه را عوض کن و با فاصله شلیک کن. Escape بازی را متوقف می‌کند.\nسه حباب هم‌رنگ را پیوند بده. رنگین‌کمان بزرگ‌ترین گروه دارای رنگ واقعی را انتخاب می‌کند. بمب در شعاعی کمی بیش از دو قطر حباب اثر دارد؛ سنگ فقط با قطع اتصال به سقف سقوط می‌کند.\nهر حذف ۱۰، هر سقوط ۲۵ و هر عضو اضافی پس از چهارمین حذف، ۴ امتیاز دارد. در کلاسیک میدان را پاک کن. زمان از اولین شلیک حساب می‌شود؛ شلیکِ پیش از صفر فرصت فرود دارد. در بی‌پایان ردیف‌ها حتی بدون شلیک وارد می‌شوند.";
         dialog("توقف و راهنما", instructions, [
           ["ادامهٔ بازی", resume],
-          ["شروع مجدد", () => dialog("شروع مجدد؟", "امتیاز این دور از ابتدا محاسبه می‌شود.", [["شروع مجدد", () => game.start(game.n,game.mode)], ["بازگشت", resume]])],
+          ["شروع مجدد", () => dialog("شروع مجدد؟", game.endless?'امتیاز این دور صفر می‌شود.':'امتیاز به '+fa(game.startingScore)+'، یعنی امتیاز ابتدای همین مرحله، برمی‌گردد.', [["شروع مجدد", () => game.retry()], ["بازگشت", resume]])],
           ["منوی اصلی", home],
         ]);
       }
@@ -1473,7 +1538,9 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
         if (document.hidden) pause();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && game.state === "playing") pause();
+        if (e.key === 'Escape' && view==='play') {
+          if(game.state==='playing')pause();else if(game.state==='paused'&&$('title').textContent==='توقف و راهنما')resume();
+        }
         if (e.key === "Tab" && !$("overlay").hidden) {
           let b = [...$("choices").children],
             i = b.indexOf(document.activeElement);
@@ -1483,9 +1550,20 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-righ
       });
       window.addEventListener("resize", heroArt);
       new ResizeObserver(()=>renderer.resize()).observe($('field'));
-      function watchDensity(){let q=matchMedia(`(resolution: ${devicePixelRatio}dppx)`);q.addEventListener('change',()=>{renderer.resize();heroArt();watchDensity()},{once:true})}watchDensity();home();
-      let lastTime=0,acc=0;const tick=1/60;document.addEventListener('visibilitychange',()=>{lastTime=0;acc=0});
-      function frame(now){let elapsed=lastTime?Math.min(.1,(now-lastTime)/1000):0;lastTime=now;if(view==='play'&&game.state==='playing'&&!document.hidden){acc+=elapsed;let steps=0;while(acc>=tick&&steps++<6){game.update(tick);acc-=tick}renderer.draw(game)}else acc=0;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+      function watchDensity(){let q=matchMedia(`(resolution: ${devicePixelRatio}dppx)`);q.addEventListener('change',()=>{renderer.resize();heroArt();watchDensity()},{once:true})}watchDensity();home(false);
+      let lastTime=0,acc=0;const tick=1/60;
+      function resetFrameClock(){lastTime=0;acc=0;}
+      document.addEventListener('visibilitychange',resetFrameClock);
+      function frame(now){
+        const elapsed=lastTime?Math.max(0,(now-lastTime)/1000):0;lastTime=now;
+        if(view==='play'&&['playing','ending'].includes(game.state)&&!document.hidden){
+          game.advanceClock(elapsed);acc+=Math.min(.1,elapsed);
+          let steps=0;while(acc>=tick&&steps++<6){game.update(tick);acc-=tick;}
+          renderer.draw(game);
+        }else acc=0;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
         </script>
   </body>
 </html>
